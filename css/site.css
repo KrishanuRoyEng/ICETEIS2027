@@ -21,11 +21,13 @@ section{padding:56px 0 0}
 .two{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
 .lead{font-size:1.25rem;max-width:34em}
 .facts{border-left:8px solid var(--leaf);padding-left:16px;margin:24px 0}
+a,button,.dial g{-webkit-tap-highlight-color:transparent}
 .dial{width:100%;max-width:520px;margin:auto;display:block}
 .dial g{cursor:pointer}
-.dial path{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .2s}
+.dial g:focus,.dial g:focus-visible{outline:none}
+.dial g:not(.dial-center)>path{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .2s}
 .dial text{fill:var(--ink);font:800 22px 'Bricolage Grotesque',sans-serif;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
-.dial g[aria-pressed=true] path{fill:var(--saf)}
+.dial g:not(.dial-center)[aria-pressed=true]>path{fill:var(--saf)}
 .dial g[aria-pressed=true] text{fill:#0d1b4c}
 #pick{min-height:3.6em;text-align:center;font:800 1.35rem/1.25 'Bricolage Grotesque',sans-serif;margin:12px auto;max-width:20em}
 .band{background:#0d1b4c;color:#fff;margin-top:64px;padding:40px 0;clip-path:polygon(0 0,calc(100% - 48px) 0,100% 48px,100% 100%,48px 100%,0 calc(100% - 48px))}
@@ -52,9 +54,7 @@ h2,h3,.steps b,.rows b{color:var(--leaf)}
 .btn{transition:background-color .2s}
 .btn:hover{filter:none;background:#ffc94d}
 .btn:disabled{background:var(--mute);color:var(--bg)}
-.dial path{fill:oklch(var(--wl) .07 var(--h));stroke:var(--bg);stroke-width:5}
-.dial g:hover path{fill:oklch(calc(var(--wl) - .07) .09 var(--h))}
-.dial g[aria-pressed=true] path{fill:var(--saf)}
+.dial g:not(.dial-center)>path{stroke:var(--bg);stroke-width:5}
 .steps{gap:6px}
 .steps li{border-top-color:oklch(.62 .11 var(--h,185));background:var(--card);padding:12px}
 .rows li{transition:background-color .2s}
@@ -76,12 +76,13 @@ nav a:hover{color:inherit;border-color:var(--saf)}
 .btn-sec:hover{border-color:var(--saf);background:var(--bg2)}
 #left:not(:empty){display:inline-block;margin:22px 0 0;padding:10px 16px;background:var(--card);color:var(--leaf);font-weight:700;border:1.5px solid var(--line);border-left:5px solid var(--green);border-radius:4px 20px;box-shadow:0 4px 14px rgb(20 36 79/.08)}
 .photo{display:block;width:100%;margin-top:44px;border-radius:80px 8px;border-bottom:8px solid var(--saf)}
-.dial path{fill:color-mix(in srgb,var(--c) 22%,var(--card))}
+.dial g:not(.dial-center)>path{fill:color-mix(in srgb,var(--c) 22%,var(--card))}
 .dial g{color:var(--c)}
 :root[data-theme=dark] .dial g{color:var(--ink)}
-.dial g:not(.dial-center):hover path{fill:color-mix(in srgb,var(--c) 40%,var(--card))}
+@media(hover:hover){.dial g:not(.dial-center):hover>path{fill:color-mix(in srgb,var(--c) 40%,var(--card))}}
+.dial g:not(.dial-center):focus-visible>path{stroke:var(--ink);stroke-width:4}
 .dial g[aria-pressed=true]{color:#fff}
-.dial g[aria-pressed=true] path{fill:var(--c)}
+.dial g:not(.dial-center)[aria-pressed=true]>path{fill:var(--c)}
 .dial .dial-center{cursor:pointer;transform-origin:0 0;transition:transform .2s ease,filter .2s ease}
 .dial .dial-center .hex-bg{fill:url(#hexGrad);stroke:var(--saf);stroke-width:3.5}
 .dial .dial-center .hex-in{fill:none;stroke:var(--saf);stroke-opacity:.45;stroke-width:1.5}
